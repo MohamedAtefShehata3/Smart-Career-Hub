@@ -1,0 +1,4377 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Smart Career Hub API",
+    "description": "Contract for the Smart Career Hub platform (v2.1 — Old contract preserved + New AI Matching, Skill Gap, Track Model, Validation & Gamification additions).\n\n**Status labels** (`x-status`): `confirmed` = seen working on the live server or in the old frontend; `proposed` = inferred from the Postman collection / designed here and must be agreed with the backend team; `new` = added for the expanded graduation project.\n\nAuth: JWT bearer. Errors: RFC 7807 ProblemDetails.",
+    "contact": {
+      "name": "Smart Career Hub Team",
+      "email": "support@smartcareerhub.example"
+    },
+    "version": "2.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://smartcareerhub.runasp.net",
+      "description": "Production (enable HTTPS)"
+    },
+    {
+      "url": "https://localhost:7000",
+      "description": "Local"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Company · Auth",
+      "description": "Endpoints for Company · Auth"
+    },
+    {
+      "name": "Student · Auth",
+      "description": "Endpoints for Student · Auth"
+    },
+    {
+      "name": "Graduate · Auth",
+      "description": "Endpoints for Graduate · Auth"
+    },
+    {
+      "name": "University · Auth",
+      "description": "Endpoints for University · Auth"
+    },
+    {
+      "name": "TrainingCenter · Auth",
+      "description": "Endpoints for TrainingCenter · Auth"
+    },
+    {
+      "name": "Company · Jobs",
+      "description": "Endpoints for Company · Jobs"
+    },
+    {
+      "name": "Company · RoadMap",
+      "description": "Endpoints for Company · RoadMap"
+    },
+    {
+      "name": "Company · WorkShops",
+      "description": "Endpoints for Company · WorkShops"
+    },
+    {
+      "name": "Company · Interview",
+      "description": "Endpoints for Company · Interview"
+    },
+    {
+      "name": "Company · Event",
+      "description": "Endpoints for Company · Event"
+    },
+    {
+      "name": "Company · Analytics",
+      "description": "Endpoints for Company · Analytics"
+    },
+    {
+      "name": "Company · internships",
+      "description": "Endpoints for Company · internships"
+    },
+    {
+      "name": "Company · Cv",
+      "description": "Endpoints for Company · Cv"
+    },
+    {
+      "name": "Company · Payment",
+      "description": "Endpoints for Company · Payment"
+    },
+    {
+      "name": "Company · Calendar",
+      "description": "Endpoints for Company · Calendar"
+    },
+    {
+      "name": "Company · Chat",
+      "description": "Endpoints for Company · Chat"
+    },
+    {
+      "name": "Student · CV",
+      "description": "Endpoints for Student · CV"
+    },
+    {
+      "name": "Student · Roadmap",
+      "description": "Endpoints for Student · Roadmap"
+    },
+    {
+      "name": "Student · EventEnrollment",
+      "description": "Endpoints for Student · EventEnrollment"
+    },
+    {
+      "name": "Student · Workshop Enrollment",
+      "description": "Endpoints for Student · Workshop Enrollment"
+    },
+    {
+      "name": "Student · Profile",
+      "description": "Endpoints for Student · Profile"
+    },
+    {
+      "name": "Student · Application",
+      "description": "Endpoints for Student · Application"
+    },
+    {
+      "name": "Student · payment",
+      "description": "Endpoints for Student · payment"
+    },
+    {
+      "name": "TrainingCenter · Analytics",
+      "description": "Endpoints for TrainingCenter · Analytics"
+    },
+    {
+      "name": "Graduate · Jobs",
+      "description": "Endpoints for Graduate · Jobs"
+    },
+    {
+      "name": "Graduate · Roadmap",
+      "description": "Endpoints for Graduate · Roadmap"
+    },
+    {
+      "name": "University · Partnerships",
+      "description": "Endpoints for University · Partnerships"
+    },
+    {
+      "name": "TrainingCenter · Candidates",
+      "description": "Endpoints for TrainingCenter · Candidates"
+    },
+    {
+      "name": "Auth · Session",
+      "description": "Session refresh and current authenticated user endpoints"
+    },
+    {
+      "name": "AI · Matching & Skill Gap",
+      "description": "AI CV analysis, skill gap detection, job/internship matching, and track recommendations"
+    },
+    {
+      "name": "Gamification · Certificates & Points",
+      "description": "Points summary, achievement badges, and certificate verification"
+    }
+  ],
+  "paths": {
+    "/api/CompanyAuth/register": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Register a new account",
+        "description": "Register a new account. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyRegister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/CompanyAuth/verify-email": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Verify email with OTP",
+        "description": "Verify email with OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyVerifyEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/CompanyAuth/resend-otp": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Resend verification OTP",
+        "description": "Resend verification OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyResendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/CompanyAuth/login": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Log in and receive a JWT",
+        "description": "Log in and receive a JWT. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/CompanyAuth/forgot-password/send-otp": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Send password-reset OTP",
+        "description": "Send password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyForgotSendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/CompanyAuth/forgot-password/verify-otp": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Verify password-reset OTP",
+        "description": "Verify password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyForgotVerifyOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/CompanyAuth/forgot-password/reset-password": {
+      "post": {
+        "tags": [
+          "Company · Auth"
+        ],
+        "summary": "Set a new password",
+        "description": "Set a new password. Access: public (no token). Contract status: proposed.",
+        "operationId": "companyForgotReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/register": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Register a new account",
+        "description": "Register a new account. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentRegister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/verify-email": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Verify email with OTP",
+        "description": "Verify email with OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentVerifyEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/resend-otp": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Resend verification OTP",
+        "description": "Resend verification OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentResendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/login": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Log in and receive a JWT",
+        "description": "Log in and receive a JWT. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/forgot-password/send-otp": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Send password-reset OTP",
+        "description": "Send password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentForgotSendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/forgot-password/verify-otp": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Verify password-reset OTP",
+        "description": "Verify password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentForgotVerifyOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/StudentAuth/forgot-password/reset-password": {
+      "post": {
+        "tags": [
+          "Student · Auth"
+        ],
+        "summary": "Set a new password",
+        "description": "Set a new password. Access: public (no token). Contract status: proposed.",
+        "operationId": "studentForgotReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/GraduateAuth/register": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Register a new account",
+        "description": "Register a new account. Access: public (no token). Contract status: proposed.",
+        "operationId": "graduateRegister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/GraduateAuth/verify-email": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Verify email with OTP",
+        "description": "Verify email with OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "graduateVerifyEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/GraduateAuth/resend-otp": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Resend verification OTP",
+        "description": "Resend verification OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "graduateResendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/GraduateAuth/login": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Log in and receive a JWT",
+        "description": "Log in and receive a JWT. Access: public (no token). Contract status: confirmed.",
+        "operationId": "graduateLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "confirmed"
+      }
+    },
+    "/api/GraduateAuth/forgot-password/send-otp": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Send password-reset OTP",
+        "description": "Send password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "graduateForgotSendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/GraduateAuth/forgot-password/verify-otp": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Verify password-reset OTP",
+        "description": "Verify password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "graduateForgotVerifyOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/GraduateAuth/forgot-password/reset-password": {
+      "post": {
+        "tags": [
+          "Graduate · Auth"
+        ],
+        "summary": "Set a new password",
+        "description": "Set a new password. Access: public (no token). Contract status: proposed.",
+        "operationId": "graduateForgotReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/register": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Register a new account",
+        "description": "Register a new account. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityRegister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/verify-email": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Verify email with OTP",
+        "description": "Verify email with OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityVerifyEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/resend-otp": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Resend verification OTP",
+        "description": "Resend verification OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityResendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/login": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Log in and receive a JWT",
+        "description": "Log in and receive a JWT. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/forgot-password/send-otp": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Send password-reset OTP",
+        "description": "Send password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityForgotSendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/forgot-password/verify-otp": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Verify password-reset OTP",
+        "description": "Verify password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityForgotVerifyOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/UniversityAuth/forgot-password/reset-password": {
+      "post": {
+        "tags": [
+          "University · Auth"
+        ],
+        "summary": "Set a new password",
+        "description": "Set a new password. Access: public (no token). Contract status: proposed.",
+        "operationId": "universityForgotReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/register": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Register a new account",
+        "description": "Register a new account. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterRegister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/verify-email": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Verify email with OTP",
+        "description": "Verify email with OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterVerifyEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/resend-otp": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Resend verification OTP",
+        "description": "Resend verification OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterResendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/login": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Log in and receive a JWT",
+        "description": "Log in and receive a JWT. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/forgot-password/send-otp": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Send password-reset OTP",
+        "description": "Send password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterForgotSendOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/forgot-password/verify-otp": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Verify password-reset OTP",
+        "description": "Verify password-reset OTP. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterForgotVerifyOtp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/TrainingCenterAuth/forgot-password/reset-password": {
+      "post": {
+        "tags": [
+          "TrainingCenter · Auth"
+        ],
+        "summary": "Set a new password",
+        "description": "Set a new password. Access: public (no token). Contract status: proposed.",
+        "operationId": "trainingCenterForgotReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [],
+        "x-status": "proposed"
+      }
+    },
+    "/api/jobs": {
+      "get": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "List jobs (filter, search, paginate)",
+        "description": "Replaces the four separate filter endpoints (`/location`, `/type`, `/search?experienceLevel`, `/search?query`). Public listing may be opened to students/graduates.",
+        "operationId": "listJobs",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Free-text search in title/description/skills",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "description": "City, e.g. Cairo",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jobType",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/JobType"
+            }
+          },
+          {
+            "name": "experienceLevel",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ExperienceLevel"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest",
+                "title"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedJobs"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "confirmed (base route); filters proposed"
+      },
+      "post": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Create a job",
+        "description": "Create a job. Access: JWT required, role: Company. Contract status: confirmed.",
+        "operationId": "createJob",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "confirmed"
+      },
+      "delete": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Delete several jobs",
+        "description": "Delete several jobs. Access: JWT required, role: Company. Contract status: proposed (old code used GET /bulk-delete?ids=).",
+        "operationId": "bulkDeleteJobs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/api_jobs_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "proposed (old code used GET /bulk-delete?ids=)"
+      }
+    },
+    "/api/jobs/latest": {
+      "get": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Latest jobs",
+        "description": "Latest jobs. Access: JWT required, role: Company. Contract status: confirmed (old code).",
+        "operationId": "latestJobs",
+        "parameters": [
+          {
+            "name": "count",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Job"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "confirmed (old code)"
+      }
+    },
+    "/api/jobs/count": {
+      "get": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Total number of jobs",
+        "description": "Total number of jobs. Access: JWT required, role: Company. Contract status: confirmed (old code).",
+        "operationId": "countJobs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "confirmed (old code)"
+      }
+    },
+    "/api/jobs/{id}": {
+      "get": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Get a job",
+        "description": "Get a job. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getJob",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "proposed"
+      },
+      "put": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Update a job",
+        "description": "Update a job. Access: JWT required, role: Company. Contract status: confirmed (old code).",
+        "operationId": "updateJob",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "confirmed (old code)"
+      },
+      "delete": {
+        "tags": [
+          "Company · Jobs"
+        ],
+        "summary": "Delete a job",
+        "description": "Delete a job. Access: JWT required, role: Company. Contract status: confirmed (old code).",
+        "operationId": "deleteJob",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-roles": [
+          "Company"
+        ],
+        "x-status": "confirmed (old code)"
+      }
+    },
+    "/api/Roadmaps/{roadmapId}": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Get Roadmap by ID",
+        "description": "Get Roadmap by ID. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmaps",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "put": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Update Roadmap",
+        "description": "Update Roadmap. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "putCompanyRoadmaps",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Roadmaps_roadmapId_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Delete Roadmap",
+        "description": "Delete Roadmap. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyRoadmaps",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Get All Roadmaps",
+        "description": "Get All Roadmaps. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmaps2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Create Roadmap",
+        "description": "Create Roadmap. Access: JWT required, role: Company. Contract status: confirmed.",
+        "operationId": "postCompanyRoadmaps",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/api_Roadmaps_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "confirmed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/published": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Get Published",
+        "description": "Get Published. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmapsPublished",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/target-role/Backend": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Get By Target Role",
+        "description": "Get By Target Role. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmapsTargetRoleBackend",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/search": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Search Roadmaps",
+        "description": "Search Roadmaps. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmapsSearch",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/latest": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Latest Roadmaps",
+        "description": "Latest Roadmaps. Access: JWT required, role: Company. Contract status: confirmed.",
+        "operationId": "getCompanyRoadmapsLatest",
+        "parameters": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "confirmed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/top": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Top Roadmaps (by totalPoints)",
+        "description": "Top Roadmaps (by totalPoints). Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmapsTop",
+        "parameters": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/{roadmapId}/toggle-publish": {
+      "patch": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Toggle Publish Status",
+        "description": "Toggle Publish Status. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "patchCompanyRoadmapsTogglePublish",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/bulk-status": {
+      "patch": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Bulk Status Update",
+        "description": "Bulk Status Update. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "patchCompanyRoadmapsBulkStatus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Roadmaps_bulkstatus_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/{roadmapId}/quizzes": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Getquizzes",
+        "description": "Getquizzes. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmapsQuizzes",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Createquizzes",
+        "description": "Createquizzes. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "postCompanyRoadmapsQuizzes",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/roadmapId_quizzes_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Roadmaps/{roadmapId}/quizzes/{quizId}": {
+      "get": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "GetquizzesId",
+        "description": "GetquizzesId. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyRoadmapsQuizzes2",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "quizId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "put": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Updatequizzes",
+        "description": "Updatequizzes. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "putCompanyRoadmapsQuizzes",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "quizId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/quizzes_quizId_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Company · RoadMap"
+        ],
+        "summary": "Deletequizzes",
+        "description": "Deletequizzes. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyRoadmapsQuizzes",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "quizId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/workshops": {
+      "get": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Get All Workshops",
+        "description": "Get All Workshops. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyWorkshops2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Create Workshop",
+        "description": "Create Workshop. Access: JWT required, role: Company. Contract status: confirmed.",
+        "operationId": "postCompanyWorkshops",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/api_workshops_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "confirmed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/workshops/{workshopId}": {
+      "get": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Get Workshop By Id",
+        "description": "Get Workshop By Id. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyWorkshops",
+        "parameters": [
+          {
+            "name": "workshopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "put": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Update Workshop",
+        "description": "Update Workshop. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "putCompanyWorkshops",
+        "parameters": [
+          {
+            "name": "workshopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/workshops_workshopId_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Delete Workshop",
+        "description": "Delete Workshop. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyWorkshops",
+        "parameters": [
+          {
+            "name": "workshopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/workshops/{workshopId}/toggle-publish": {
+      "patch": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Toggle Published Status",
+        "description": "Toggle Published Status. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "patchCompanyWorkshopsTogglePublish",
+        "parameters": [
+          {
+            "name": "workshopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/workshops/bulk-status": {
+      "patch": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Bulk Status Update",
+        "description": "Bulk Status Update. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "patchCompanyWorkshopsBulkStatus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/workshops_bulkstatus_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/workshops/bulk": {
+      "delete": {
+        "tags": [
+          "Company · WorkShops"
+        ],
+        "summary": "Bulk Delete",
+        "description": "Bulk Delete. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyWorkshopsBulk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/workshops_bulk_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get All Interviews",
+        "description": "Get All Interviews. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviews",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "CreateInterviews",
+        "description": "CreateInterviews. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "postCompanyInterviews",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/api_Interviews_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/{interviewId}": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get Interview By ID",
+        "description": "Get Interview By ID. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviews2",
+        "parameters": [
+          {
+            "name": "interviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "put": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Update Interview",
+        "description": "Update Interview. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "putCompanyInterviews",
+        "parameters": [
+          {
+            "name": "interviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Interviews_interviewId_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Delete Interview",
+        "description": "Delete Interview. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyInterviews",
+        "parameters": [
+          {
+            "name": "interviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/today": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get Today’s Interviews",
+        "description": "Get Today’s Interviews. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviewsToday",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/roadmap/{roadmapId}": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get Interviews by Roadmap",
+        "description": "Get Interviews by Roadmap. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviewsRoadmap",
+        "parameters": [
+          {
+            "name": "roadmapId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/search": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Search Interviews",
+        "description": "Search Interviews. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviewsSearch",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/{interviewId}/status": {
+      "patch": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Update Interview Status",
+        "description": "Update Interview Status. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "patchCompanyInterviewsStatus",
+        "parameters": [
+          {
+            "name": "interviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/interviewId_status_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/bulk-status": {
+      "patch": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Bulk Update Interview Status",
+        "description": "Bulk Update Interview Status. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "patchCompanyInterviewsBulkStatus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Interviews_bulkstatus_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/count": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get Total Count",
+        "description": "Get Total Count. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviewsCount",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/today/count": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get Today Count",
+        "description": "Get Today Count. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviewsTodayCount",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/latest": {
+      "get": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Get Latest Interviews",
+        "description": "Get Latest Interviews. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyInterviewsLatest",
+        "parameters": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/Interviews/bulk": {
+      "delete": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "Bulk Delete",
+        "description": "Bulk Delete. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyInterviewsBulk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Interviews_bulk_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/ProgrammingTrackAnalyzer/analyze": {
+      "post": {
+        "tags": [
+          "Company · Interview"
+        ],
+        "summary": "New Request",
+        "description": "New Request. Access: JWT required, role: Company. Contract status: confirmed.",
+        "operationId": "postCompanyProgrammingTrackAnalyzerAnalyze",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgrammingTrackAnalyzer_analyze_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "confirmed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/events": {
+      "get": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Get All Events",
+        "description": "Get All Events. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyEvents2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Create",
+        "description": "Create. Access: JWT required, role: Company. Contract status: confirmed.",
+        "operationId": "postCompanyEvents",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/api_events_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "confirmed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/events/{eventId}": {
+      "get": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Get Event by ID",
+        "description": "Get Event by ID. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyEvents",
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "put": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Update Event",
+        "description": "Update Event. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "putCompanyEvents",
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/events_eventId_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Delete Event",
+        "description": "Delete Event. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "deleteCompanyEvents",
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/events/published": {
+      "get": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Get Published Events",
+        "description": "Get Published Events. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyEventsPublished",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/events/search": {
+      "get": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Search Events",
+        "description": "Search Events. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyEventsSearch",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-status": "proposed",
+        "x-roles": [
+          "Company"
+        ]
+      }
+    },
+    "/api/events/latest": {
+      "get": {
+        "tags": [
+          "Company · Event"
+        ],
+        "summary": "Get Latest Events",
+        "description": "Get Latest Events. Access: JWT required, role: Company. Contract status: proposed.",
+        "operationId": "getCompanyEventsLatest",
+        "parameters": [
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
